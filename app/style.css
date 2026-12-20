@@ -63,3 +63,6 @@ details.card summary{cursor:pointer;list-style:none}details.card summary span{di
 #toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:30;max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:380px){.form{grid-template-columns:1fr}}
+
+.hpic{position:relative;border-radius:22px;overflow:hidden;margin:0 0 14px}.hpic img{display:block;width:100%;height:170px;object-fit:cover}.hpic span{position:absolute;left:10px;bottom:10px;background:rgba(43,29,20,.88);color:#fff;font-weight:800;font-size:14px;border-radius:999px;padding:6px 12px}
+.cats a.cp{padding:0;overflow:hidden}.cats a.cp img{display:block;width:100%;height:96px;object-fit:cover}.cats a.cp i{display:inline;font-size:20px;margin:8px 0 0 12px}.cats a.cp b{display:inline;margin-left:4px}.cats a.cp span{display:block;padding:0 12px 12px}

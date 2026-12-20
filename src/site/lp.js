@@ -17,12 +17,15 @@
   function demo(i) {
     var r = C.s[i];
     $$('#dtabs button').forEach(function (b, j) { b.classList.toggle('on', j === i); });
-    $('#dbox').innerHTML = '<div class="rbox"><div class="rhd"><small>' + esc(r[7]) + '</small><b>' + esc(r[0]) + '</b><span>⏱ ' + r[1] + ' min · 🌡 ' + r[2] + ' °C · ' + esc(r[3]) + '</span></div><div class="rbd"><h4>Ingredientes</h4><ul>' + r[4].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><h4>Modo de preparo</h4><ol>' + r[5].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><div class="rdica"><img src="/assets/cestinho.svg" alt="" width="46" height="46"><p><b>Dica do Cestinho</b>' + esc(r[6]) + '</p></div></div></div>';
+    $('#dbox').innerHTML = '<div class="rbox"><div class="rimg"><img src="/assets/img/' + r[8] + '.webp" alt="' + esc(r[0]) + '" loading="lazy"><span class="afb">🔥 Na air fryer · ' + r[1] + ' min · ' + r[2] + ' °C</span></div><div class="rhd"><small>' + esc(r[7]) + '</small><b>' + esc(r[0]) + '</b><span>⏱ ' + r[1] + ' min · 🌡 ' + r[2] + ' °C · ' + esc(r[3]) + '</span></div><div class="rbd"><h4>Ingredientes</h4><ul>' + r[4].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><h4>Modo de preparo</h4><ol>' + r[5].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><div class="rdica"><img src="/assets/img/p_cest_2.webp" alt="" width="56" height="64"><p><b>Dica do Cestinho</b>' + esc(r[6]) + '</p></div></div></div>';
   }
   $('#dtabs').innerHTML = C.s.map(function (r, i) { return '<button type="button">' + esc(r[0]) + '</button>'; }).join('');
   $$('#dtabs button').forEach(function (b, i) { b.onclick = function () { demo(i); }; }); demo(0);
   // categorias
-  $('#catg').innerHTML = C.cats.map(function (c) { return '<div><i>' + c[0] + '</i><b>' + esc(c[1]) + '</b><span>' + c[2] + ' receitas</span></div>'; }).join('');
+  $('#catg').innerHTML = C.cats.map(function (c) { return '<div class="cph"><img src="/assets/img/' + c[3] + '_s.webp" alt="" loading="lazy"><b>' + c[0] + ' ' + esc(c[1]) + '</b><span>' + c[2] + ' receitas</span></div>'; }).join('');
+  // galeria de pratos
+  var G = [['frango', 'Coxa e sobrecoxa douradinha', 25, 200], ['batata', 'Batata frita crocante', 20, 200], ['paodequeijo', 'Pão de queijo', 15, 180], ['costelinha', 'Costelinha caramelizada', 35, 180], ['picanha', 'Picanha no ponto', 18, 200], ['coxinha', 'Coxinha sem fritura', 18, 200], ['pizza', 'Pizza de pão sírio', 8, 180], ['tilapia', 'Tilápia com legumes', 15, 200], ['almondega', 'Almôndegas ao sugo', 18, 180], ['brownie', 'Brownie molhadinho', 20, 160], ['cafe', 'Café da manhã completo', 12, 180], ['legumes', 'Legumes assados', 15, 200]];
+  $('#gal').innerHTML = G.map(function (g) { return '<figure class="gi"><img src="/assets/img/' + g[0] + '.webp" alt="' + esc(g[1]) + ' feito na air fryer" loading="lazy" width="720" height="720"><span class="afb">🔥 Na air fryer</span><figcaption><b>' + esc(g[1]) + '</b><span>⏱ ' + g[2] + ' min · 🌡 ' + g[3] + ' °C</span></figcaption></figure>'; }).join('');
   // tabela
   $('#tabd').innerHTML = '<table class="ttb"><tr><th>Alimento</th><th>°C</th><th>Min</th></tr>' + C.tab.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + x[1] + '</td><td>' + x[2] + '</td></tr>'; }).join('') + '</table><p class="cmut">São 30 alimentos no app, com uma dica para cada um.</p>';
   $('#waf').href = 'https://wa.me/' + C.wa + '?text=' + encodeURIComponent('Oi! Tenho uma dúvida sobre o Cesto Cheio.');

@@ -42,8 +42,9 @@
   function head(t, back, sub) { return '<header class="hd">' + (back ? '<a class="bk" href="' + back + '" aria-label="Voltar">‹</a>' : '') + '<div><h1>' + esc(t) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></header>'; }
   function wa(t) { return 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(t || 'Oi! Preciso de ajuda com o Cesto Cheio.'); }
   var full = function () { return S.plan === 'completo'; };
-  function dica(t) { return '<div class="dica"><img src="/app/cestinho.svg" alt="" width="54" height="54"><p><b>Dica do Cestinho</b>' + esc(t) + '</p></div>'; }
-  function upsell(t) { return '<div class="up"><img src="/app/cestinho.svg" alt="" width="64" height="64"><b>' + esc(t) + '</b><p>Faz parte do Cesto Cheio Completo: 220 receitas, cardápio da semana pronto com lista de compras, tabela de tempo e temperatura, conversor do forno, 24 molhos e caldas e o guia de limpeza.</p><a class="bt" href="' + CFG.ck.especial + '" target="_blank" rel="noopener">Levar o Completo por R$ 29,90</a></div>'; }
+  var PH = { cafe: 'cafe', lanche: 'coxinha', frango: 'frango', carne: 'picanha', porco: 'costelinha', peixe: 'tilapia', veg: 'legumes', legumes: 'legumes', batata: 'batata', paes: 'pizza', doce: 'brownie', leve: 'marmita' };
+  function dica(t) { return '<div class="dica"><img src="/assets/img/p_cest_2.webp" alt="" width="54" height="62"><p><b>Dica do Cestinho</b>' + esc(t) + '</p></div>'; }
+  function upsell(t) { return '<div class="up"><img src="/assets/img/p_cest_3.webp" alt="" width="64" height="74"><b>' + esc(t) + '</b><p>Faz parte do Cesto Cheio Completo: 220 receitas, cardápio da semana pronto com lista de compras, tabela de tempo e temperatura, conversor do forno, 24 molhos e caldas e o guia de limpeza.</p><a class="bt" href="' + CFG.ck.especial + '" target="_blank" rel="noopener">Levar o Completo por R$ 29,90</a></div>'; }
   // ---------- receitas ----------
   function cats() { var o = {}, b = S.base.cats, c = S.comp ? S.comp.cats : {}; Object.keys(b).forEach(function (k) { o[k] = [b[k][0], b[k][1], b[k][2].concat(c[k] || [])]; }); return o; }
   function rec(id) { var p = id.split(':'), c = cats()[p[0]]; return c ? c[2][+p[1]] : null; }
@@ -54,7 +55,7 @@
   R.home = function () {
     nav('#/'); var n = Object.keys(S.data.feitas).length, nm = (S.user.user_metadata && S.user.user_metadata.full_name || '').split(' ')[0];
     var sug = allRec(), d = new Date(), pick = sug[(d.getDate() * 7 + d.getMonth() * 3) % sug.length];
-    V.innerHTML = '<div class="hero"><img src="/app/cestinho.svg" alt="" width="92" height="92"><div><small>' + (nm ? 'Olá, ' + esc(nm) + '!' : 'Olá!') + '</small><h1>O que vai pro cesto hoje?</h1><p>' + total() + ' receitas · ' + n + ' já feitas por você</p></div></div>' +
+    V.innerHTML = '<div class="hpic"><img src="/assets/img/mesa.webp" alt=""><span>🔥 Tudo na air fryer</span></div><div class="hero"><img src="/assets/img/p_cest_1.webp" alt="" width="80" height="92"><div><small>' + (nm ? 'Olá, ' + esc(nm) + '!' : 'Olá!') + '</small><h1>O que vai pro cesto hoje?</h1><p>' + total() + ' receitas · ' + n + ' já feitas por você</p></div></div>' +
       '<div class="pad"><div class="sr"><input id="q" type="search" placeholder="Buscar receita: frango, batata, bolo…" aria-label="Buscar receita"><button class="bt sm" id="qb">Buscar</button></div>' +
       '<div class="tiles"><a href="#/receitas"><i>📖</i><b>Receitas</b><span>Por categoria</span></a><a href="#/casa"><i>🧺</i><b>Tenho em casa</b><span>Diga o que tem</span></a><a href="#/cardapio"><i>🗓️</i><b>Cardápio da semana</b><span>' + (full() ? 'Pronto com lista' : 'No Completo') + '</span></a><a href="#/lista"><i>🛒</i><b>Lista de compras</b><span>' + S.data.lista.filter(function (x) { return !x.ok; }).length + ' itens</span></a></div>' +
       '<h2>Sugestão do dia</h2>' + card(pick[0], pick[1]) +
@@ -65,11 +66,11 @@
   };
   R.receitas = function () {
     nav('#/receitas'); var C = cats();
-    V.innerHTML = head('Receitas', '', total() + ' receitas com tempo e temperatura') + '<div class="pad"><div class="cats">' + Object.keys(C).map(function (k) { return '<a href="#/c/' + k + '"><i>' + C[k][1] + '</i><b>' + esc(C[k][0]) + '</b><span>' + C[k][2].length + ' receitas</span></a>'; }).join('') + '</div>' + (full() ? '' : upsell('Mais 100 receitas no Completo')) + '</div>';
+    V.innerHTML = head('Receitas', '', total() + ' receitas com tempo e temperatura') + '<div class="pad"><div class="cats">' + Object.keys(C).map(function (k) { return '<a class="cp" href="#/c/' + k + '"><img src="/assets/img/' + (PH[k] || 'mesa') + '_s.webp" alt="" loading="lazy"><i>' + C[k][1] + '</i><b>' + esc(C[k][0]) + '</b><span>' + C[k][2].length + ' receitas</span></a>'; }).join('') + '</div>' + (full() ? '' : upsell('Mais 100 receitas no Completo')) + '</div>';
   };
   R.c = function (k) {
     nav('#/receitas'); var c = cats()[k]; if (!c) return R.receitas();
-    V.innerHTML = head(c[0], '#/receitas', c[2].length + ' receitas') + '<div class="pad"><div class="list">' + c[2].map(function (r, i) { return card(k + ':' + i, r); }).join('') + '</div></div>';
+    V.innerHTML = head(c[0], '#/receitas', c[2].length + ' receitas') + '<div class="pad"><div class="hpic"><img src="/assets/img/' + (PH[k] || 'mesa') + '.webp" alt=""><span>🔥 Tudo na air fryer</span></div><div class="list">' + c[2].map(function (r, i) { return card(k + ':' + i, r); }).join('') + '</div></div>';
   };
   R.busca = function (q) {
     nav('#/receitas'); q = decodeURIComponent(q || ''); var w = norm(q).split(/\s+/).filter(Boolean);
@@ -79,7 +80,7 @@
   R.r = function (id) {
     nav('#/receitas'); var r = rec(id); if (!r) return R.receitas(); var k = id.split(':')[0];
     var ing = r[4].split(';').map(function (s) { return s.trim(); }), pas = r[5].split('|');
-    V.innerHTML = head(r[0], '#/c/' + k) + '<div class="pad"><div class="meta"><span>⏱ <b>' + r[1] + ' min</b></span><span>🌡 <b>' + r[2] + ' °C</b></span><span>🍽 <b>' + esc(r[3]) + '</b></span></div>' +
+    V.innerHTML = head(r[0], '#/c/' + k) + '<div class="pad"><div class="hpic"><img src="/assets/img/' + (PH[k] || 'mesa') + '.webp" alt=""><span>🔥 Na air fryer · ' + r[1] + ' min · ' + r[2] + ' °C</span></div><div class="meta"><span>⏱ <b>' + r[1] + ' min</b></span><span>🌡 <b>' + r[2] + ' °C</b></span><span>🍽 <b>' + esc(r[3]) + '</b></span></div>' +
       '<div class="row2"><button class="bt" id="tm">▶ Timer de ' + r[1] + ' min</button><button class="bt light" id="fv">' + (S.data.fav[id] ? '♥ Favorita' : '♡ Favoritar') + '</button></div>' +
       '<h2>Ingredientes</h2><ul class="ing">' + ing.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul><button class="bt light" id="al">🛒 Pôr ingredientes na lista</button>' +
       '<h2>Modo de preparo</h2><ol class="steps">' + pas.map(function (s) { return '<li>' + esc(s.trim()) + '</li>'; }).join('') + '</ol>' + dica(r[6]) +
