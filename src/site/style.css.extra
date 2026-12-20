@@ -1,0 +1,23 @@
+/* Cesto Cheio: componentes próprios */
+.ph{width:min(360px,86vw);background:#fff;border:3px solid var(--ink);border-radius:34px;padding:22px 18px 20px;box-shadow:0 40px 70px -34px rgba(0,0,0,.45);display:grid;gap:14px}
+.ph-top{display:flex;gap:12px;align-items:center}.ph-top small{display:block;font-weight:800;color:var(--pri-d);font-size:15px}.ph-top b{font:800 21px/1.2 var(--fh);color:var(--ink)}
+.ph-card{background:var(--soft);border:2px solid var(--ln);border-radius:20px;padding:16px}.ph-card b{display:block;font:800 20px var(--fh);color:var(--ink)}.ph-card>span{display:block;font-size:15px;color:var(--tx2);margin-top:2px}
+.ph-tm{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;margin-top:12px}.ph-tm i{font-style:normal;color:var(--acc)}.ph-tm .tmr{font:800 24px var(--fh);color:var(--acc);min-width:70px}.ph-tm em{font-style:normal;font-size:15px}
+.ph-list{border:2px solid var(--ln);border-radius:18px;padding:14px 16px}.ph-list b{display:block;font-size:16px;margin-bottom:4px;color:var(--ink)}.ph-list p{margin:4px 0;font-size:15px;color:var(--ink)}.ph-list .pk{color:var(--tx2);text-decoration:line-through}
+.sico{height:150px;border-radius:18px;background:var(--soft);display:grid;place-items:center;font-size:64px}
+.cform{display:flex;gap:10px}.cform input{flex:1;font:700 18px var(--fb);padding:15px 16px;border-radius:16px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);min-width:0}.cform .btn{margin:0;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.chip{border:2.5px solid var(--ink);background:var(--acc);border-radius:999px;padding:8px 16px;font:800 16px var(--fb);color:var(--ink);cursor:pointer}
+.cmut{color:var(--tx2);font-size:16px;margin:10px 0}.cnum{font-size:18px;margin:6px 0 12px}
+.clist{display:grid;gap:10px;margin-bottom:8px}.clist div{background:#fff;border:2px solid var(--ln);border-radius:16px;padding:12px 16px}.clist b{display:block;font-size:17px;color:var(--ink)}.clist span{font-size:15px;color:var(--tx2)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px}
+.tabs button{border:2.5px solid var(--ink);background:#fff;border-radius:99px;padding:10px 16px;font:800 15px var(--fb);cursor:pointer;color:var(--ink)}.tabs button.on{background:var(--ink);color:#fff}
+.rbox{background:#fff;border:2px solid var(--ln);border-radius:22px;overflow:hidden;text-align:left}
+.rhd{background:var(--pri-d);color:#fff;padding:20px 24px}.rhd small{display:block;font-size:15px;color:#FFE3C7;font-weight:700}.rhd b{display:block;font:800 25px/1.2 var(--fh)}.rhd span{display:block;font-size:16px;margin-top:6px;color:#fff}
+.rbd{padding:20px 24px}.rbd h4{font:800 19px var(--fh);margin:4px 0 8px;color:var(--ink)}.rbd ul,.rbd ol{margin:0 0 16px;padding-left:22px}.rbd li{margin:6px 0;font-size:17px}
+.rdica{display:flex;gap:12px;align-items:flex-start;background:#FFF3C9;border:2px solid #EBCB6B;border-radius:16px;padding:12px 14px}.rdica p{margin:0;font-size:16px}.rdica b{display:block;color:var(--pri-d)}
+.catg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.catg div{background:var(--card,#fff);border:2px solid var(--ln);border-radius:20px;padding:18px;text-align:center}.catg i{font-style:normal;font-size:36px;display:block}.catg b{display:block;font-size:17px;margin-top:6px;color:var(--ink)}.catg span{font-size:15px;color:var(--tx2)}
+.tabdemo{max-width:680px;margin:44px auto 0;background:#fff;border:2px solid var(--ln);border-radius:22px;padding:22px}.tabdemo h3{font-size:22px;margin:0 0 10px}
+.ttb{width:100%;border-collapse:collapse}.ttb th{text-align:left;font-size:15px;color:var(--tx2);padding:8px 6px;border-bottom:2px solid var(--ln)}.ttb td{padding:10px 6px;border-bottom:1px solid var(--ln);font-size:17px}.ttb td:nth-child(2),.ttb td:nth-child(3){white-space:nowrap;font-weight:800}
+.cest{display:flex;gap:20px;align-items:center;max-width:680px;margin:28px auto 0;background:#FFF3C9;border:2px solid #EBCB6B;border-radius:22px;padding:20px 24px}.cest b{display:block;font:800 22px var(--fh)}.cest p{margin:6px 0 0;font-size:17px}
+@media(max-width:900px){.catg{grid-template-columns:1fr 1fr}.cest{flex-direction:column;text-align:center}.ph{width:100%}}
+.final .wrap{text-align:center}.final h2{margin-left:auto;margin-right:auto}

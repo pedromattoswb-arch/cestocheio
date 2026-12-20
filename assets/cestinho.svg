@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Cestinho"><title>Cestinho</title>
+<ellipse cx="100" cy="186" rx="58" ry="8" fill="#2B1D14" opacity=".12"/>
+<g stroke="#2B1D14" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M62 50c-10-2-16-12-10-21 5-8 16-8 21-2 2-11 15-16 25-10 8-7 22-3 24 7 8-4 19 1 19 11 0 9-8 15-16 14l-2 12H64z" fill="#FFFFFF"/>
+<path d="M64 62h70" />
+<rect x="44" y="62" width="112" height="116" rx="30" fill="#FFF1DE"/>
+<path d="M58 128h84v26a16 16 0 0 1-16 16H74a16 16 0 0 1-16-16z" fill="#E8590C"/>
+<rect x="84" y="140" width="32" height="10" rx="5" fill="#2B1D14"/>
+<path d="M30 112c-8 6-10 18-2 22 7 4 14-2 16-10" fill="#FFF1DE"/>
+<path d="M170 112c8 6 10 18 2 22-7 4-14-2-16-10" fill="#FFF1DE"/>
+</g>
+<circle cx="80" cy="96" r="7" fill="#2B1D14"/><circle cx="120" cy="96" r="7" fill="#2B1D14"/>
+<circle cx="82.5" cy="93.5" r="2.4" fill="#fff"/><circle cx="122.5" cy="93.5" r="2.4" fill="#fff"/>
+<ellipse cx="68" cy="110" rx="8" ry="5" fill="#F4A08A"/><ellipse cx="132" cy="110" rx="8" ry="5" fill="#F4A08A"/>
+<path d="M88 108c6 8 18 8 24 0" fill="none" stroke="#2B1D14" stroke-width="5" stroke-linecap="round"/>
+<g fill="#F2B544" stroke="#2B1D14" stroke-width="3"><path d="M146 46l5 9 10 1-7 7 2 10-10-5-9 5 2-10-7-7 10-1z"/></g>
+</svg>

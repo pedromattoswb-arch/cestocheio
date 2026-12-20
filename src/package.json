@@ -1,0 +1,24 @@
+{
+  "name": "src",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/dancing-script": "^5.3.1",
+    "@fontsource/mulish": "^5.3.1",
+    "@fontsource/parisienne": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/sacramento": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "javascript-obfuscator": "^5.12.1",
+    "opentype.js": "^2.0.1"
+  }
+}
