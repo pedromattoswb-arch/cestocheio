@@ -8,7 +8,7 @@
     {
      "type": "header",
      "key": "referer",
-     "value": "https://cestocheio\\.vercel\\.app/.*"
+     "value": "(https://cestocheio\\.vercel\\.app/.*|https://crmprodutos\\.infomakerdigital\\.com\\.br/.*)"
     }
    ],
    "destination": "/",
